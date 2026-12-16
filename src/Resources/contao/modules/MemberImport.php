@@ -71,7 +71,7 @@ $renderUploadForm = function () use ($tokenValue) {
                 $csv = new File($file['tmp_name']);
                 $rows = [];
                 if (($handle = fopen($csv->path, 'r')) !== false) {
-                    while (($data = fgetcsv($handle, 1000, ',')) !== false) {
+                    while (($data = fgetcsv($handle, 1000, ',', '"', '\\')) !== false) {
                         $rows[] = $data;
                     }
                     fclose($handle);
